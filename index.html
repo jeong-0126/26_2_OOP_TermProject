@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Introduce Section -->
+    <div class="introduce-block block">
+        <div class="intro-content">
+            <div class="intro-image">
+                <img src="https://github.com/user-attachments/assets/935eff0a-640b-4a2e-ba5a-379bb291a6b0" alt="Profile Photo">
+            </div>
+            <div class="intro-text">
+                <h1>Yeonjae Jeong</h1>
+                <p>Hi, I'm Jeong Yeon-jae, a sophomore at Hankuk University of Foreign Studies.
+                With a curious mind and a passion for technology,
+                I'm currently exploring the intersections of computer graphics, computer vision, big data, and etc
+                — finding my path through the fields that excite me most.</p>
+                <p>Email: jyj061020@hufs.ac.kr</p>
+            </div>
+        </div>
+        <!-- Info Links Section -->
+        <div class="info">
+            <div class="info-links">
+                <!-- Dark Mode Toggle Button -->
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">◑</button>
+                <a href="https://github.com/jeong-0126" class="info-block" title="GitHub">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://scholar.google.com/citations?user=yourprofile" class="info-block" title="Google Scholar">
+                    <span class="icon"><i class="fas fa-graduation-cap"></i></span>
+                    <span>Scholar</span>
+                </a>
+                <a href="path/to/your/cv.pdf" class="info-block" title="CV">
+                    <span class="icon"><i class="fas fa-file"></i></span>
+                    <span>CV</span>
+                </a>
+                <a href="https://linkedin.com/in/yourprofile" class="info-block" title="LinkedIn">
+                    <span class="icon"><i class="fab fa-linkedin"></i></span>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Education & Honors Container -->
+    <div class="container">
+        <div class="education-block block">
+            <h2>Education</h2>
+            <div class="mini-blocks">
+                <div class="mini-block">
+                    <h3>Bachelor's Degree</h3>
+                    <span class="year">2025 -</span>
+                    <p>Hankuk University of Foreign Studies</p>
+                    <p class="summary">Major: Computer Science, GPA: 4.28/4.5</p>
+                </div>
+            </div>
+        </div>
+        <div class="honors-block block">
+            <h2>Honors &amp; Scholarships</h2>
+            <div class="mini-blocks">
+                <div class="mini-block">
+                    <h3>Academic Scholarship</h3>
+                    <span class="year">2025</span>
+                    <p>Hankuk University of Foreign Studies</p>
+                    <p class="summary">Awarded for academic excellence, $1200</p>
+                </div>
+                <div class="mini-block">
+                    <h3>추가 예정</h3>
+                    <span class="year">2025</span>
+                    <p>-</p>
+                    <p class="summary">-</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects & Academic Activities Container -->
+    <div class="container">
+        <div class="projects-block block">
+            <h2>Projects</h2>
+            <div class="mini-blocks">
+                <div class="mini-block">
+                    <h3><a href="https://github.com/">University Recommand System based on User's Priorities</a></h3>
+                    <span class="year">2026</span>
+                    <p>Role: Developer</p>
+                    <p class="summary">Description of your project and key technologies used</p>
+                </div>
+                <div class="mini-block">
+                    <h3>추가 예정</h3>
+                    <span class="year">2025</span>
+                    <p>-</p>
+                    <p class="summary">-</p>
+                </div>
+            </div>
+        </div>
+        <div class="activities-block block">
+            <h2>Academic Activities</h2>
+            <div class="mini-blocks">
+                <div class="mini-block">
+                    <h3>Google Developer Groups on Campus</h3>
+                    <span class="year">2025-2026</span>
+                    <p>Member</p>
+                    <p class="summary">-</p>
+                </div>
+                <div class="mini-block">
+                    <h3>추가 예정</h3>
+                    <span class="year">2025</span>
+                    <p>-</p>
+                    <p class="summary">-</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            htmlElement.classList.add('dark-mode');
+            themeToggle.textContent = '◐';
+        }
+
+        themeToggle.addEventListener('click', function() {
+            htmlElement.classList.toggle('dark-mode');
+
+            // Update button icon
+            if (htmlElement.classList.contains('dark-mode')) {
+                themeToggle.textContent = '◐';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.textContent = '◑';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>
