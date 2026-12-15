@@ -119,3 +119,54 @@ cf. 자료형을 `private final String`으로 선언한 이유
 6. 3~5번 과정을 해당 섹션의 모든 json파일에 대해 수행
 7. 2~6번 과정(`section()`)을 모든 섹션에 대해 수행
 8. 정상 처리되면 `index.html` 생성
+
+
+<br><br>
+
+## 동작 확인
+
+1\. **정상 동작**<br>
+- 상황: `src\honors`에 다음과 같은 `01.json` 생성
+>```json
+>{
+>  "title": "Academic Scholarship",
+>  "start_year": 2026,
+>  "end_year": 2026,
+>  "organization": "Hankuk University of Foreign Studies",
+>  "awarded": "Awarded for academic excellence",
+>  "cost": 2400
+>}
+>```
+- 정상 작동 후 출력 메세지
+>```
+>/* javac -encoding UTF-8 -d out src/*.java */
+>/* java -cp out Main */
+>index.html 생성 완료
+>```
+
+<br>
+
+2\. **예외 사항**<br>
+- 상황: `src\honors`에 다음과 같은 `02.json` 생성
+>```json
+>{
+>  "title": "Missing Cost Test",
+>  "start_year": 2026,
+>  "end_year": 2026,
+>  "organization": "Hankuk University of Foreign Studies"
+>}
+>```
+- 예외 처리 이유: 필수 항목인 `cost`가 key:value로 존재하지 않음
+- 발생한 컴파일 에러
+
+>```
+>/* javac -encoding UTF-8 -d out src/*.java */
+>/* java -cp out Main */
+>Exception in thread "main" java.lang.IllegalArgumentException: data\honors\02.json: cost에 해당하는 항목이 누락되었습니다.
+>        at Main.section(Main.java:35)
+>        at Main.main(Main.java:15)
+>Caused by: java.lang.IllegalArgumentException: cost에 해당하는 항목이 누락되었습니다.
+>        at Data.require(Data.java:25)
+>        at Honors.<init>(Honors.java:10)
+>        at Main.section(Main.java:32)
+>```
