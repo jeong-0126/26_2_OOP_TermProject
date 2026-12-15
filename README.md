@@ -22,10 +22,10 @@
 **#1. 네 가지 섹션의 표현** <br>
 1. 기존 방식<br>
 `index.html`에서 블록 별 섹션 및 요소 생성<br>
-`index.html`에 데이터를 직접 입력하는 hard coding 방식
+`index.html`에 섹션을 직접 추가하는 hard coding 방식
 2. 객체지향적 방식<br>
-`src\main.java`에 공통된 블록 요소 -> `src\...`에 각 섹션 별 블록 요소 추가<br>
-`data\...`에 json 형식의 데이터 저장 -> `
+`src\Data.java`에 공통된 블록 요소 -> `src\...`에 각 섹션 별 블록 요소 추가<br>
+`Main.java`에서 블록 요소를 호출하여 html 형식으로 string 작성 후 `index.html` 생성
 
 **#2. 각 섹션의 미니 블록**<br>
 1. 기존 방식<br>
