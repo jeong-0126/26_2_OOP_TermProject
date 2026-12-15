@@ -10,6 +10,7 @@ import java.util.stream.Stream;
 public class Main {
     public static void main(String[] args) throws IOException {
         String html = Files.readString(Path.of("template.html"))
+            .replace("{{styles}}", Files.readString(Path.of("styles.css")))
             .replace("{{education}}", section("education", "Education", Education::new))
             .replace("{{honors}}", section("honors", "Honors &amp; Scholarships", Honors::new))
             .replace("{{projects}}", section("projects", "Projects", Projects::new))
