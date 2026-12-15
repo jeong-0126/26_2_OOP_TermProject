@@ -1,34 +1,46 @@
 import java.util.Map;
 
-/** 모든 블록의 공통 부모. 블록 HTML의 뼈대를 담당한다. */
 public abstract class Data {
     protected final String title;
-    protected final int startYear;
-    protected final Integer endYear; // null이면 진행 중
+    protected final int start_year;
+    protected final Integer end_year; // null이면 진행 중
 
-    protected Data(Map<String, String> json) {
-        title = require(json, "title");
-        startYear = Integer.parseInt(require(json, "start_year"));
-        String end = json.get("end_year");
-        endYear = end == null ? null : Integer.valueOf(end);
-        if (startYear < 2006 || (endYear != null && endYear < 2006)) {
-            throw new IllegalArgumentException("2006년 이전의 기록은 남길 수 없습니다.");
+
+    protected Data(Map<String, String> content) {
+        this.title = require(content, "title");                             // title을 json 파일의 "title"항목의 값으로 사용
+        this.start_year = Integer.parseInt(require(content, "start_year")); // start_year을 json 파일의 "end_year"항목의 값으로 사용
+        if (start_year < 2006) {
+            throw new IllegalArgumentException("시작이 2006년 이전인 기록은 남길 수 없습니다.");
+        }
+        String end = content.get("end_year");                            // end_year을 json 파일의 "end_year"항목의 값으로 사용
+        this.end_year = end == null ? null : Integer.valueOf(end);       // end_year이 공백(진행 중)인 경우 null로 대체
+        if (end_year != null && end_year < start_year) {
+             throw new IllegalArgumentException("종료가 시작보다 빠른 기록은 남길 수 없습니다.");
         }
     }
 
-    private static String require(Map<String, String> json, String key) {
-        String value = json.get(key);
-        if (value == null) throw new IllegalArgumentException("필수 항목이 없습니다: " + key);
+    protected static String require(Map<String, String> text, String key) {
+        String value = text.get(key);
+        if (value == null) {
+            throw new IllegalArgumentException(key + "에 해당하는 항목이 누락되었습니다.");
+        }
         return value;
     }
 
-    protected static String escape(String s) {
-        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    protected static String escape(String str) {
+        return str.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
     }
 
     private String period() {
-        if (endYear == null) return startYear + " -";
-        return endYear == startYear ? "" + startYear : startYear + "-" + endYear;
+        if (end_year == null) {
+            return start_year + " -";
+        }
+        if (end_year == start_year) {
+            return String.valueOf(start_year);
+        }
+        else {
+            return start_year + "-" + end_year;
+        }
     }
 
     /** 하위 클래스가 정하는 부분 */

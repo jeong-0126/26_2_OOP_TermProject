@@ -3,19 +3,21 @@ import java.util.Map;
 public class Projects extends Data {
     private final String role, summary, link;
 
-    public Projects(Map<String, String> json) {
-        super(json);
-        role = json.get("role");
-        summary = json.getOrDefault("summary", "-");
-        link = json.get("link");
+    public Projects(Map<String, String> content) {
+        super(content);
+        this.role = require(content, "role");
+        this.summary = content.getOrDefault("summary", "");
+        this.link = content.getOrDefault("link", "");
     }
 
     @Override protected String titleHtml() {
-        if (link == null) return super.titleHtml();
+        if (link == "") return super.titleHtml();
         return "<a href=\"" + escape(link) + "\">" + super.titleHtml() + "</a>";
     }
 
-    @Override protected String subtitle() { return role == null ? "-" : "Role: " + role; }
+    @Override protected String subtitle() { return role; }
 
-    @Override protected String summary() { return summary; }
+    @Override protected String summary() {
+        return summary;
+    }
 }
