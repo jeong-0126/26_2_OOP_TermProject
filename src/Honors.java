@@ -6,7 +6,7 @@ public class Honors extends Data {
     public Honors(Map<String, String> content) {
         super(content);
         this.organization = require(content, "organization");
-        this.awarded = content.getOrDefault("awarded"."");
+        this.awarded = content.getOrDefault("awarded","");
         this.cost = require(content, "cost");
     }
 
